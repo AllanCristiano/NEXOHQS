@@ -119,9 +119,18 @@ export function Header({ ativo = "/", voltar }: { ativo?: string; voltar?: Volta
           <IconButton label="Buscar" className="md:hidden">
             <SearchIcon className="size-[22px]" />
           </IconButton>
-          <IconButton label="Notificações">
+          <Link
+            href="/novidades"
+            aria-label="Novidades"
+            aria-current={ativo === "/novidades" ? "page" : undefined}
+            className={`relative grid size-10 place-items-center rounded-full transition-colors hover:bg-surface ${
+              ativo === "/novidades" ? "bg-brand/10 text-brand" : "text-ink"
+            }`}
+          >
             <BellIcon className="size-[22px]" />
-          </IconButton>
+            {/* TODO: mostrar só quando houver novidades não lidas (BACKEND) */}
+            <span className="absolute right-2.5 top-2 size-2 rounded-full bg-brand ring-2 ring-white" />
+          </Link>
 
           <Link
             href="/configuracoes"
