@@ -54,7 +54,7 @@ export function FotoPerfil({ nome }: { nome: string }) {
           )}
         </div>
         {erro && (
-          <p role="alert" className="mt-1 text-[11px] text-[#c0263d]">
+          <p role="alert" className="mt-1 text-[11px] text-danger">
             {erro}
           </p>
         )}

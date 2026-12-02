@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { XIcon } from "../icons";
+import { Portal } from "../Portal";
 import { salvarAvatar } from "./Avatar";
 
 const AREA = 240; // tamanho do recorte na tela (px)
@@ -99,89 +100,91 @@ export function TrocarFoto({ arquivo, onFechar }: { arquivo: File | null; onFech
   }
 
   return (
-    <dialog
-      ref={dialogRef}
-      onClose={onFechar}
-      aria-labelledby="trocar-foto-titulo"
-      className="m-auto w-[calc(100%-32px)] max-w-[400px] rounded-2xl bg-white p-0 text-ink shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-[2px]"
-    >
-      <div className="flex items-center justify-between border-b border-line px-5 py-4">
-        <h2 id="trocar-foto-titulo" className="text-base font-semibold">
-          Ajustar foto
-        </h2>
-        <button
-          type="button"
-          onClick={fechar}
-          aria-label="Fechar"
-          className="grid size-9 place-items-center rounded-full text-ink-soft hover:bg-surface hover:text-ink"
-        >
-          <XIcon className="size-5" />
-        </button>
-      </div>
+    <Portal>
+      <dialog
+        ref={dialogRef}
+        onClose={onFechar}
+        aria-labelledby="trocar-foto-titulo"
+        className="m-auto w-[calc(100%-32px)] max-w-[400px] rounded-2xl bg-white p-0 text-ink shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-[2px]"
+      >
+        <div className="flex items-center justify-between border-b border-line px-5 py-4">
+          <h2 id="trocar-foto-titulo" className="text-base font-semibold">
+            Ajustar foto
+          </h2>
+          <button
+            type="button"
+            onClick={fechar}
+            aria-label="Fechar"
+            className="grid size-9 place-items-center rounded-full text-ink-soft hover:bg-surface hover:text-ink"
+          >
+            <XIcon className="size-5" />
+          </button>
+        </div>
 
-      <div className="flex flex-col items-center px-5 py-6">
-        {erro ? (
-          <p className="py-10 text-center text-sm text-[#c0263d]">{erro}</p>
-        ) : (
-          <>
-            <div
-              role="img"
-              aria-label="Prévia da foto. Arraste ou use as setas para posicionar."
-              tabIndex={0}
-              onPointerDown={onPointerDown}
-              onPointerMove={onPointerMove}
-              onPointerUp={() => (arraste.current = null)}
-              onPointerCancel={() => (arraste.current = null)}
-              onKeyDown={onKeyDown}
-              className="relative cursor-grab touch-none select-none overflow-hidden rounded-full bg-surface outline-none ring-brand/30 focus-visible:ring-4 active:cursor-grabbing"
-              style={{ width: AREA, height: AREA }}
-            >
-              {img && (
-                // eslint-disable-next-line @next/next/no-img-element -- imagem local (blob) em edição
-                <img
-                  src={img.url}
-                  alt=""
-                  draggable={false}
-                  className="absolute max-w-none"
-                  style={{ width: largura, height: altura, left: esquerda, top: topo }}
+        <div className="flex flex-col items-center px-5 py-6">
+          {erro ? (
+            <p className="py-10 text-center text-sm text-danger">{erro}</p>
+          ) : (
+            <>
+              <div
+                role="img"
+                aria-label="Prévia da foto. Arraste ou use as setas para posicionar."
+                tabIndex={0}
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={() => (arraste.current = null)}
+                onPointerCancel={() => (arraste.current = null)}
+                onKeyDown={onKeyDown}
+                className="relative cursor-grab touch-none select-none overflow-hidden rounded-full bg-surface outline-none ring-brand/30 focus-visible:ring-4 active:cursor-grabbing"
+                style={{ width: AREA, height: AREA }}
+              >
+                {img && (
+                  // eslint-disable-next-line @next/next/no-img-element -- imagem local (blob) em edição
+                  <img
+                    src={img.url}
+                    alt=""
+                    draggable={false}
+                    className="absolute max-w-none"
+                    style={{ width: largura, height: altura, left: esquerda, top: topo }}
+                  />
+                )}
+              </div>
+              <p className="mt-3 text-[11px] text-ink-soft">Arraste para posicionar</p>
+
+              <label className="mt-5 flex w-full items-center gap-3 text-[11px] text-ink-soft">
+                <span>Zoom</span>
+                <input
+                  type="range"
+                  min={1}
+                  max={3}
+                  step={0.01}
+                  value={zoom}
+                  onChange={(e) => setZoom(Number(e.target.value))}
+                  className="flex-1 accent-brand"
                 />
-              )}
-            </div>
-            <p className="mt-3 text-[11px] text-ink-soft">Arraste para posicionar</p>
+              </label>
+            </>
+          )}
+        </div>
 
-            <label className="mt-5 flex w-full items-center gap-3 text-[11px] text-ink-soft">
-              <span>Zoom</span>
-              <input
-                type="range"
-                min={1}
-                max={3}
-                step={0.01}
-                value={zoom}
-                onChange={(e) => setZoom(Number(e.target.value))}
-                className="flex-1 accent-brand"
-              />
-            </label>
-          </>
-        )}
-      </div>
-
-      <div className="flex gap-2 border-t border-line px-5 py-4">
-        <button
-          type="button"
-          onClick={fechar}
-          className="h-11 flex-1 rounded-lg bg-surface text-[13px] font-medium text-ink-soft hover:text-ink"
-        >
-          Cancelar
-        </button>
-        <button
-          type="button"
-          onClick={usarFoto}
-          disabled={!img || Boolean(erro)}
-          className="h-11 flex-1 rounded-lg bg-brand text-[13px] font-semibold text-white hover:bg-brand-dark disabled:opacity-50"
-        >
-          Usar foto
-        </button>
-      </div>
-    </dialog>
+        <div className="flex gap-2 border-t border-line px-5 py-4">
+          <button
+            type="button"
+            onClick={fechar}
+            className="h-11 flex-1 rounded-lg bg-surface text-[13px] font-medium text-ink-soft hover:text-ink"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            onClick={usarFoto}
+            disabled={!img || Boolean(erro)}
+            className="h-11 flex-1 rounded-lg bg-brand text-[13px] font-semibold text-white hover:bg-brand-dark disabled:opacity-50"
+          >
+            Usar foto
+          </button>
+        </div>
+      </dialog>
+    </Portal>
   );
 }

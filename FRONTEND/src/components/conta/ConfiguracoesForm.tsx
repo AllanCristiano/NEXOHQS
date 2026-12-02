@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { ChevronDownIcon } from "../icons";
+import { ExcluirConta } from "./ExcluirConta";
 import { FotoPerfil } from "./FotoPerfil";
 import {
   configuracoesIniciais,
@@ -252,12 +253,7 @@ export function ConfiguracoesForm() {
         <Linha titulo="Perfil público" descricao="Exiba seu nível e suas conquistas." htmlFor={`${uid}-pub`}>
           <Toggle id={`${uid}-pub`} checked={c.perfilPublico} onChange={(v) => set("perfilPublico", v)} />
         </Linha>
-        <button
-          type="button"
-          className="mt-3 text-xs font-medium text-[#c0263d] hover:underline"
-        >
-          Excluir minha conta
-        </button>
+        <ExcluirConta />
       </Card>
 
       <div>

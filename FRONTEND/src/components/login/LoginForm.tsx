@@ -35,14 +35,14 @@ function Campo({
             acessorio ? "pr-12" : ""
           } ${
             erro
-              ? "border-[#c0263d]/60 focus:ring-[#c0263d]/10"
+              ? "border-danger/60 focus:ring-danger/10"
               : "border-line focus:border-brand/50 focus:ring-brand/10"
           }`}
         />
         {acessorio && <div className="absolute inset-y-0 right-1.5 flex items-center">{acessorio}</div>}
       </div>
       {erro && (
-        <p id={`${id}-erro`} className="mt-1.5 text-[11px] text-[#c0263d]">
+        <p id={`${id}-erro`} className="mt-1.5 text-[11px] text-danger">
           {erro}
         </p>
       )}

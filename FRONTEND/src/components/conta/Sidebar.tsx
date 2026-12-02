@@ -117,7 +117,7 @@ export function ContaMaisMobile({ ativo }: { ativo: string }) {
         })}
         <li>
           {/* TODO: encerrar a sessão no BACKEND antes de redirecionar */}
-          <Link href="/login" className="flex h-14 items-center gap-3 px-4 text-[13px] font-medium text-[#c0263d]">
+          <Link href="/login" className="flex h-14 items-center gap-3 px-4 text-[13px] font-medium text-danger">
             <LogOutIcon className="size-[18px]" />
             Sair da conta
           </Link>

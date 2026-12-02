@@ -35,7 +35,7 @@ function CampoSenha({
           aria-describedby={erro ? `${id}-erro` : undefined}
           className={`h-11 w-full rounded-lg border bg-page pl-3 pr-12 text-[13px] text-ink outline-none transition focus:bg-white focus:ring-4 ${
             erro
-              ? "border-[#c0263d]/60 focus:ring-[#c0263d]/10"
+              ? "border-danger/60 focus:ring-danger/10"
               : "border-line focus:border-brand/50 focus:ring-brand/10"
           }`}
         />
@@ -49,7 +49,7 @@ function CampoSenha({
         </button>
       </div>
       {erro && (
-        <p id={`${id}-erro`} className="mt-1.5 text-[11px] text-[#c0263d]">
+        <p id={`${id}-erro`} className="mt-1.5 text-[11px] text-danger">
           {erro}
         </p>
       )}
@@ -65,7 +65,7 @@ const regras = [
 ];
 
 const niveis = [
-  { rotulo: "Muito fraca", cor: "bg-[#c0263d]" },
+  { rotulo: "Muito fraca", cor: "bg-danger" },
   { rotulo: "Fraca", cor: "bg-[#e07a2d]" },
   { rotulo: "Razoável", cor: "bg-[#d4a017]" },
   { rotulo: "Boa", cor: "bg-brand" },
