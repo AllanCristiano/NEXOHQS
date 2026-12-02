@@ -10,6 +10,7 @@ export type Obra = {
 
 export type Leitura = {
   obra: string;
+  href: string;
   capa: string;
   capitulo: string;
   paginaAtual: number;
@@ -45,6 +46,7 @@ export const categorias = [
 export const continueLendo: Leitura[] = [
   {
     obra: "Eclipse",
+    href: "/leitura/eclipse/5",
     capa: "/obras/eclipse.jpg",
     capitulo: "Cap. 05 · A cidade que não dorme",
     paginaAtual: 18,
@@ -52,6 +54,7 @@ export const continueLendo: Leitura[] = [
   },
   {
     obra: "Além de Órion",
+    href: "/leitura/alem-de-orion/2",
     capa: "/obras/alem-de-orion.jpg",
     capitulo: "Cap. 02 · Sinais de outro mundo",
     paginaAtual: 8,

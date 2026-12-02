@@ -19,3 +19,42 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
+
+/* Barra de progresso do leitor (input range) */
+.leitor-progresso {
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--color-brand) 0 var(--pct, 0%),
+    rgb(255 255 255 / 0.12) var(--pct, 0%) 100%
+  );
+}
+.leitor-progresso::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(123 63 242 / 0.35);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.leitor-progresso::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff;
+  opacity: 0;
+}
+.leitor-progresso:hover::-webkit-slider-thumb,
+.leitor-progresso:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+.leitor-progresso:hover::-moz-range-thumb,
+.leitor-progresso:focus-visible::-moz-range-thumb {
+  opacity: 1;
+}

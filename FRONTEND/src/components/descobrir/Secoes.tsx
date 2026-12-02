@@ -55,7 +55,7 @@ function CardLeitura({ l, className = "" }: { l: Leitura; className?: string }) 
             {l.paginaAtual} de {l.totalPaginas} páginas
           </span>
           <Link
-            href="/leitura"
+            href={l.href}
             className="flex items-center gap-2 text-xs font-semibold text-brand hover:underline"
           >
             Continuar <ArrowRightIcon className="size-3.5" />

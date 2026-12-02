@@ -124,3 +124,11 @@ export function getObra(slug: string): ObraDetalhe | undefined {
 export function slugsDeObras(): string[] {
   return Object.keys(obras);
 }
+
+/** URL da imagem de uma página. Por enquanto todas usam a arte de exemplo. */
+export function urlDaPagina(slug: string, capitulo: number, pagina: number): string {
+  // TODO: trocar pela URL real vinda do BACKEND, ex.: `/paginas/${slug}/${capitulo}/${pagina}.jpg`
+  void capitulo;
+  void pagina;
+  return `/paginas/${slug}/exemplo.jpg`;
+}
