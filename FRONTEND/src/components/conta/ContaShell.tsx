@@ -8,17 +8,20 @@ export function ContaShell({
   sobretitulo,
   titulo,
   subtitulo,
+  voltar = { href: "/", label: "Minha conta" },
   children,
 }: {
   rota: string;
   sobretitulo: string;
   titulo: string;
   subtitulo: string;
+  /** Barra de voltar do mobile (padrão: "Minha conta" → início) */
+  voltar?: { href: string; label: string };
   children: ReactNode;
 }) {
   return (
     <>
-      <Header ativo={rota} voltar={{ href: "/", label: "Minha conta" }} />
+      <Header ativo={rota} voltar={voltar} />
       <main className="flex-1 pb-[120px] md:pb-10">
         <div className="mx-auto flex max-w-[1440px] gap-10 px-6 pt-6 md:px-16 md:pt-10">
           <ContaSidebar ativo={rota} />
