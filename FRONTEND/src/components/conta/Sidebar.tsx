@@ -55,13 +55,14 @@ export function ContaSidebar({ ativo }: { ativo: string }) {
             );
           })}
           <div className="my-2 border-t border-line" />
-          <button
-            type="button"
-            className="flex h-11 items-center gap-3 rounded-xl px-4 text-left text-[13px] text-ink-soft transition-colors hover:bg-white hover:text-ink"
+          {/* TODO: encerrar a sessão no BACKEND antes de redirecionar */}
+          <Link
+            href="/login"
+            className="flex h-11 items-center gap-3 rounded-xl px-4 text-[13px] text-ink-soft transition-colors hover:bg-white hover:text-ink"
           >
             <LogOutIcon className="size-[18px]" />
             Sair da conta
-          </button>
+          </Link>
         </nav>
       </div>
     </aside>
