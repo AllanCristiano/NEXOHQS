@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import Form from "next/form";
 import Link from "next/link";
 import {
   BellIcon,
@@ -20,26 +20,6 @@ export function Logo({ className = "" }: { className?: string }) {
       nexo
       <SparkIcon className="ml-0.5 size-[0.7em] text-brand" />
     </Link>
-  );
-}
-
-function IconButton({
-  label,
-  className = "",
-  children,
-}: {
-  label: string;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      className={`grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-surface ${className}`}
-    >
-      {children}
-    </button>
   );
 }
 
@@ -103,22 +83,28 @@ export function Header({ ativo = "/", voltar }: { ativo?: string; voltar?: Volta
         </nav>
 
         <div className="-mr-2 ml-auto flex items-center gap-1 md:mr-0 md:gap-2">
-          <form
+          <Form
+            action="/explorar"
             role="search"
-            className="mr-2 hidden h-10 w-[260px] items-center gap-2.5 rounded-full border border-transparent bg-surface px-4 transition-colors focus-within:border-brand/40 focus-within:bg-white focus-within:ring-4 focus-within:ring-brand/10 md:flex xl:w-[320px]"
+            className={`mr-2 h-10 ${ativo === "/explorar" ? "hidden" : "hidden md:flex"} w-[260px] items-center gap-2.5 rounded-full border border-transparent bg-surface px-4 transition-colors focus-within:border-brand/40 focus-within:bg-white focus-within:ring-4 focus-within:ring-brand/10 xl:w-[320px]`}
           >
             <SearchIcon className="size-[18px] shrink-0 text-ink-soft" />
             <input
               type="search"
+              name="q"
               placeholder="Busque sua próxima história"
               aria-label="Buscar histórias"
               className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-soft"
             />
-          </form>
+          </Form>
 
-          <IconButton label="Buscar" className="md:hidden">
+          <Link
+            href="/explorar"
+            aria-label="Buscar"
+            className="grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-surface md:hidden"
+          >
             <SearchIcon className="size-[22px]" />
-          </IconButton>
+          </Link>
           <Link
             href="/novidades"
             aria-label="Novidades"
