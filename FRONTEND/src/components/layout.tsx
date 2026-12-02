@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   BellIcon,
   BookOpenIcon,
+  ChevronLeftIcon,
   HomeIcon,
   SearchIcon,
   SparkIcon,
@@ -48,10 +49,32 @@ const links = [
   { href: "/novidades", label: "Novidades" },
 ];
 
-export function Header({ ativo = "/" }: { ativo?: string }) {
+type Voltar = { href: string; label: string };
+
+/**
+ * `voltar`: no mobile, troca o header padrão por uma barra
+ * "‹ título ........ logo" (usada em telas internas como Configurações).
+ */
+export function Header({ ativo = "/", voltar }: { ativo?: string; voltar?: Voltar }) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-10 px-6 md:h-[72px] md:px-16">
+      {voltar && (
+        <div className="flex h-16 items-center px-6 md:hidden">
+          <Link
+            href={voltar.href}
+            className="-ml-2 flex items-center gap-2 rounded-full py-2 pl-2 pr-3 text-[15px] font-medium text-ink"
+          >
+            <ChevronLeftIcon className="size-5" />
+            {voltar.label}
+          </Link>
+          <Logo className="ml-auto !text-[22px] [&_svg]:text-ink" />
+        </div>
+      )}
+      <div
+        className={`mx-auto h-16 max-w-[1440px] items-center gap-10 px-6 md:h-[72px] md:px-16 ${
+          voltar ? "hidden md:flex" : "flex"
+        }`}
+      >
         <Logo />
 
         {/* Navegação: cada link ocupa a altura toda para o indicador encostar na borda */}
@@ -101,7 +124,7 @@ export function Header({ ativo = "/" }: { ativo?: string }) {
           </IconButton>
 
           <Link
-            href="/perfil"
+            href="/configuracoes"
             aria-label="Perfil"
             className="ml-1 hidden size-10 place-items-center rounded-full bg-brand/10 text-brand ring-brand/30 transition hover:ring-2 md:grid"
           >
@@ -133,7 +156,7 @@ const tabs = [
   { href: "/", label: "Início", Icon: HomeIcon },
   { href: "/explorar", label: "Explorar", Icon: SearchIcon },
   { href: "/biblioteca", label: "Biblioteca", Icon: BookOpenIcon },
-  { href: "/perfil", label: "Perfil", Icon: UserIcon },
+  { href: "/configuracoes", label: "Perfil", Icon: UserIcon },
 ];
 
 export function BottomNav({ ativo = "/" }: { ativo?: string }) {
