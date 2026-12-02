@@ -119,3 +119,28 @@ export const LogOutIcon = (p: IconProps) => (
     <path d="M15 8l4 4-4 4M19 12H9" />
   </Base>
 );
+
+export const FlameIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M12 2c.6 3.4 6 6.4 6 12a6 6 0 0 1-12 0c0-2.7 1.3-4.6 2.7-5.9.4 2 1.3 3.3 2.7 4 0-4-1.4-7.2.6-10.1z" />
+  </Base>
+);
+
+export const LockIcon = (p: IconProps) => (
+  <Base {...p}>
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </Base>
+);
+
+export const CheckIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </Base>
+);
+
+export const StarOutlineIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" />
+  </Base>
+);
