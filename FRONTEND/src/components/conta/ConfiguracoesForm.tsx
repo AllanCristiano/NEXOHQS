@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { ChevronDownIcon } from "../icons";
+import { FotoPerfil } from "./FotoPerfil";
 import {
   configuracoesIniciais,
   modosLeitura,
@@ -129,24 +129,7 @@ export function ConfiguracoesForm() {
       }}
     >
       <Card titulo="Perfil">
-        <div className="flex items-center gap-4 md:gap-4">
-          <Image
-            src={usuario.avatar}
-            alt=""
-            width={64}
-            height={64}
-            className="size-16 rounded-full object-cover"
-          />
-          <div>
-            <p className="text-base font-semibold text-ink">{c.nome || usuario.nome}</p>
-            <p className="mt-1 text-[11px] font-medium text-brand">
-              {usuario.titulo} · Nível {usuario.nivel}
-            </p>
-            <button type="button" className="mt-1 text-[11px] text-brand hover:underline">
-              Alterar foto
-            </button>
-          </div>
-        </div>
+        <FotoPerfil nome={c.nome || usuario.nome} />
 
         <div className="mt-6 grid gap-5 md:mt-7 md:grid-cols-3 md:gap-4">
           <Campo label="Nome de exibição" value={c.nome} onChange={(e) => set("nome", e.target.value)} />

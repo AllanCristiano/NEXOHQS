@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   BookOpenIcon,
@@ -7,6 +6,7 @@ import {
   SlidersIcon,
   TrophyIcon,
 } from "../icons";
+import { Avatar } from "./Avatar";
 import { usuario } from "./data";
 
 const itens = [
@@ -22,13 +22,7 @@ export function ContaSidebar({ ativo }: { ativo: string }) {
     <aside className="hidden w-[232px] shrink-0 md:block">
       <div className="sticky top-[104px]">
         <div className="rounded-2xl border border-line bg-white p-5">
-          <Image
-            src={usuario.avatar}
-            alt=""
-            width={48}
-            height={48}
-            className="size-12 rounded-full object-cover"
-          />
+          <Avatar tamanho={48} />
           <p className="mt-3 text-[15px] font-semibold text-ink">{usuario.nome}</p>
           <p className="mt-0.5 text-xs font-medium text-brand">
             Nv. {usuario.nivel} · {usuario.titulo}
@@ -89,6 +83,50 @@ export function ContaTabs({ ativo }: { ativo: string }) {
           </Link>
         );
       })}
+    </nav>
+  );
+}
+
+/**
+ * Menu "Mais" da área da conta (mobile): dá acesso ao que no desktop
+ * fica no menu lateral — Biblioteca, Ajuda e Sair da conta.
+ */
+export function ContaMaisMobile({ ativo }: { ativo: string }) {
+  const extras = [itens[2], itens[3]]; // Minha biblioteca, Ajuda e suporte
+  return (
+    <nav aria-label="Mais opções da conta" className="mt-8 md:hidden">
+      <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-ink-soft">Mais</p>
+      <ul className="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+        {extras.map(({ href, label, Icon }) => {
+          const on = href === ativo;
+          return (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={on ? "page" : undefined}
+                className={`flex h-14 items-center gap-3 px-4 text-[13px] ${
+                  on ? "font-semibold text-brand" : "text-ink"
+                }`}
+              >
+                <Icon className={`size-[18px] ${on ? "text-brand" : "text-ink-soft"}`} />
+                <span className="flex-1">{label}</span>
+                <span aria-hidden className="text-ink-soft">›</span>
+              </Link>
+            </li>
+          );
+        })}
+        <li>
+          {/* TODO: encerrar a sessão no BACKEND antes de redirecionar */}
+          <Link href="/login" className="flex h-14 items-center gap-3 px-4 text-[13px] font-medium text-[#c0263d]">
+            <LogOutIcon className="size-[18px]" />
+            Sair da conta
+          </Link>
+        </li>
+      </ul>
+      <p className="mt-4 flex gap-4 px-1 text-[11px] text-ink-soft">
+        <Link href="/sobre" className="hover:text-ink">Sobre a Nexo</Link>
+        <Link href="/termos" className="hover:text-ink">Termos de uso</Link>
+      </p>
     </nav>
   );
 }

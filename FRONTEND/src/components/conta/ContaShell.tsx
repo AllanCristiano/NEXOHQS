@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { BottomNav, Footer, Header } from "../layout";
-import { ContaSidebar, ContaTabs } from "./Sidebar";
+import { ContaMaisMobile, ContaSidebar, ContaTabs } from "./Sidebar";
 
 /** Estrutura comum das páginas da área "Minha conta". */
 export function ContaShell({
@@ -36,6 +36,7 @@ export function ContaShell({
             <p className="mt-1 text-[13px] text-ink-soft md:text-sm">{subtitulo}</p>
             <ContaTabs ativo={rota} />
             {children}
+            <ContaMaisMobile ativo={rota} />
           </div>
         </div>
       </main>
