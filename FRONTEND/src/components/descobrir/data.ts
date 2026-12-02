@@ -33,14 +33,15 @@ export const destaque = {
   imagemMobile: "/obras/eclipse.jpg",
 };
 
-export const categorias = [
+/** `genero`: filtro aplicado no Explorar (/explorar?genero=…). Sem ele, a categoria é a própria Descobrir. */
+export const categorias: { nome: string; curto: string; genero?: string }[] = [
   { nome: "Para você", curto: "Para você" },
-  { nome: "Ação e aventura", curto: "Ação" },
-  { nome: "Fantasia", curto: "Fantasia" },
-  { nome: "Ficção científica", curto: "Sci-fi" },
-  { nome: "Terror", curto: "Terror" },
-  { nome: "Romance", curto: "Romance" },
-  { nome: "Slice of life", curto: "Slice of life" },
+  { nome: "Ação e aventura", curto: "Ação", genero: "Ação" },
+  { nome: "Fantasia", curto: "Fantasia", genero: "Fantasia" },
+  { nome: "Ficção científica", curto: "Sci-fi", genero: "Ficção científica" },
+  { nome: "Terror", curto: "Terror", genero: "Terror" },
+  { nome: "Romance", curto: "Romance", genero: "Romance" },
+  { nome: "Slice of life", curto: "Slice of life", genero: "Slice of life" },
 ];
 
 export const continueLendo: Leitura[] = [
