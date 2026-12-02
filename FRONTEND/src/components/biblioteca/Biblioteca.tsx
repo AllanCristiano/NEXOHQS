@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Select } from "../Select";
 import { useMemo, useState } from "react";
 import {
   ArrowRightIcon,
   BookOpenIcon,
   CheckIcon,
-  ChevronDownIcon,
   HeartIcon,
   SearchIcon,
 } from "../icons";
@@ -304,21 +304,15 @@ export function Biblioteca() {
               className="w-full bg-transparent text-[13px] text-ink outline-none placeholder:text-ink-soft"
             />
           </label>
-          <div className="relative">
-            <select
-              value={ordem}
-              onChange={(e) => setOrdem(e.target.value as Ordem)}
-              aria-label="Ordenar por"
-              className="h-10 cursor-pointer appearance-none rounded-full border border-line bg-white pl-4 pr-9 text-[13px] text-ink outline-none focus:border-brand/40 focus:ring-4 focus:ring-brand/10"
-            >
-              {ordens.map((o) => (
-                <option key={o.valor} value={o.valor}>
-                  {o.rotulo}
-                </option>
-              ))}
-            </select>
-            <ChevronDownIcon className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-soft" />
-          </div>
+          <Select
+            variante="pilula"
+            aria-label="Ordenar por"
+            valor={ordem}
+            opcoes={ordens}
+            onChange={setOrdem}
+            alinhar="direita"
+            className="w-[188px] shrink-0"
+          />
         </div>
       </div>
 

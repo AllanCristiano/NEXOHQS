@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "../Select";
 import { useId, useMemo, useState, type FormEvent } from "react";
 import {
   BookOpenIcon,
@@ -201,19 +202,13 @@ export function FaleConosco() {
             <label htmlFor={`${id}-a`} className="text-[11px] text-ink-soft">
               Assunto
             </label>
-            <div className="relative mt-2">
-              <select
-                id={`${id}-a`}
-                value={assunto}
-                onChange={(e) => setAssunto(e.target.value)}
-                className="h-11 w-full cursor-pointer appearance-none rounded-lg border border-line bg-page px-3 text-[13px] text-ink outline-none transition focus:border-brand/50 focus:bg-white focus:ring-4 focus:ring-brand/10"
-              >
-                {assuntos.map((a) => (
-                  <option key={a}>{a}</option>
-                ))}
-              </select>
-              <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink-soft" />
-            </div>
+            <Select
+              id={`${id}-a`}
+              valor={assunto}
+              opcoes={assuntos.map((a) => ({ valor: a, rotulo: a }))}
+              onChange={setAssunto}
+              className="mt-2"
+            />
           </div>
           <div>
             <label htmlFor={`${id}-m`} className="text-[11px] text-ink-soft">

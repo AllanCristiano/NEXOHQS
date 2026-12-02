@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { Select } from "../Select";
 import { useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
-import { ChevronDownIcon } from "../icons";
 import { ExcluirConta } from "./ExcluirConta";
 import { FotoPerfil } from "./FotoPerfil";
 import {
@@ -10,7 +10,6 @@ import {
   modosLeitura,
   usuario,
   type Configuracoes,
-  type ModoLeitura,
   type Tema,
 } from "./data";
 
@@ -187,21 +186,14 @@ export function ConfiguracoesForm() {
 
         <div className="mt-3 divide-y divide-transparent">
           <Linha titulo="Modo de leitura" htmlFor={`${uid}-modo`}>
-            <div className="relative text-xs font-medium text-brand">
-              <select
-                id={`${uid}-modo`}
-                value={c.modoLeitura}
-                onChange={(e) => set("modoLeitura", e.target.value as ModoLeitura)}
-                className="cursor-pointer appearance-none bg-transparent pr-4 text-right outline-none"
-              >
-                {modosLeitura.map((m) => (
-                  <option key={m.valor} value={m.valor}>
-                    {m.rotulo}
-                  </option>
-                ))}
-              </select>
-              <ChevronDownIcon className="pointer-events-none absolute right-0 top-1/2 size-3 -translate-y-1/2" />
-            </div>
+            <Select
+              id={`${uid}-modo`}
+              variante="link"
+              valor={c.modoLeitura}
+              opcoes={modosLeitura}
+              onChange={(v) => set("modoLeitura", v)}
+              alinhar="direita"
+            />
           </Linha>
           <Linha
             titulo="Ocultar spoilers"

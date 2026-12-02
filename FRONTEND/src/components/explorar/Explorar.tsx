@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Select } from "../Select";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRightIcon, ChevronDownIcon, SearchIcon, SparkIcon, StarIcon, XIcon } from "../icons";
+import { ArrowRightIcon, SearchIcon, SparkIcon, StarIcon, XIcon } from "../icons";
 import {
   catalogo,
   generos,
@@ -212,21 +213,15 @@ export function Explorar() {
               </button>
             ))}
           </div>
-          <div className="relative">
-            <select
-              value={ordem}
-              onChange={(e) => setOrdem(e.target.value as OrdemCatalogo)}
-              aria-label="Ordenar por"
-              className="h-10 w-full cursor-pointer appearance-none rounded-full border border-line bg-white pl-4 pr-9 text-xs text-ink outline-none focus:border-brand/40 focus:ring-4 focus:ring-brand/10 md:text-[13px]"
-            >
-              {ordensCatalogo.map((o) => (
-                <option key={o.valor} value={o.valor}>
-                  {o.rotulo}
-                </option>
-              ))}
-            </select>
-            <ChevronDownIcon className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-soft" />
-          </div>
+          <Select
+            variante="pilula"
+            aria-label="Ordenar por"
+            valor={ordem}
+            opcoes={ordensCatalogo}
+            onChange={setOrdem}
+            alinhar="direita"
+            className="md:w-[190px]"
+          />
         </div>
       </div>
 
